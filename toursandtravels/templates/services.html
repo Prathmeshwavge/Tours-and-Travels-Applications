@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Services | Shree Lobhaji Tours & Travels{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/services.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container text-center">
+        <span class="section-tag">What We Offer</span>
+        <h1>Our Services</h1>
+        <p>Complete travel solutions for every occasion and journey</p>
+    </div>
+</section>
+
+
+<!-- SERVICES GRID -->
+<section class="section services-section">
+
+    <div class="container">
+
+        {% if services %}
+
+        <div class="services-grid">
+
+            {% for service in services %}
+
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <i class="bi {{ service.icon_class }}"></i>
+                </div>
+
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-block text-center">
+            <i class="bi bi-briefcase"></i>
+            <p>Our services will appear here once added from the admin panel.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="services-cta">
+    <div class="container text-center">
+        <h2>Need a Custom Travel Plan?</h2>
+        <p>Tell us your requirement and we'll tailor a package just for you.</p>
+        <a href="{% url 'contact' %}" class="btn btn-cta">Contact Us</a>
+    </div>
+</section>
+
+{% endblock %}

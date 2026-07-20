@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | Shree Lobhaji Tours & Travels{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container text-center">
+        <span class="section-tag">Get In Touch</span>
+        <h1>Contact Us</h1>
+        <p>Have a question or ready to plan your trip? We'd love to hear from you.</p>
+    </div>
+</section>
+
+
+<!-- CONTACT CONTENT -->
+<section class="section contact-section">
+
+    <div class="container">
+
+        <div class="contact-grid">
+
+            <!-- INFO CARD -->
+            <div class="contact-info-card">
+
+                <h3>Reach Us Directly</h3>
+
+                <div class="info-item">
+                    <i class="bi bi-geo-alt-fill"></i>
+                    <div>
+                        <h5>Address</h5>
+                        <p>Shree Lobhaji Tours & Travels, Pune, Maharashtra, India</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="bi bi-telephone-fill"></i>
+                    <div>
+                        <h5>Phone</h5>
+                        <p><a href="tel:+918010925953">+91 80109 25953</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="bi bi-whatsapp"></i>
+                    <div>
+                        <h5>WhatsApp</h5>
+                        <p><a href="https://wa.me/918010925953" target="_blank" rel="noopener">+91 80109 25953</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="bi bi-envelope-fill"></i>
+                    <div>
+                        <h5>Email</h5>
+                        <p><a href="mailto:info@shreelobhajitours.com">info@shreelobhajitours.com</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="bi bi-clock-fill"></i>
+                    <div>
+                        <h5>Office Hours</h5>
+                        <p>Mon – Sun: 7:00 AM – 10:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://wa.me/918010925953" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                </div>
+
+            </div>
+
+            <!-- FORM CARD -->
+            <div class="contact-form-card">
+
+                <h3>Send Us an Enquiry</h3>
+
+                <form method="post" action="{% url 'contact' %}">
+
+                    {% csrf_token %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mobile Number</label>
+                            <input type="text" class="form-control" name="mobile_no" placeholder="Enter mobile number" required>
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" name="subject" placeholder="What is this about?" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-send w-100">Send Enquiry</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MAP -->
+<section class="map-section">
+
+    <iframe
+        src="https://www.google.com/maps?q=Pune,Maharashtra&output=embed"
+        width="100%"
+        height="420"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+
+</section>
+
+{% endblock %}

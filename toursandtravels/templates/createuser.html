@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Register | Shree Lobhaji Tours & Travels
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/createuser.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center align-items-center register-section">
+
+        <div class="col-lg-5 col-md-7">
+
+            <div class="card register-card">
+
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+
+                        <h2 class="company-name">
+                            Shree Lobhaji Tours & Travels
+                        </h2>
+
+                        <p class="tagline">
+                            Your Trusted Travel Partner
+                        </p>
+
+                    </div>
+
+                    <form action="{% url 'createuser' %}" method="post">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="fname"
+                                placeholder="Enter Full Name"
+                                required>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="email"
+                                placeholder="Enter Email"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="mobno"
+                                placeholder="Enter Mobile Number"
+                                required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="passwd"
+                                placeholder="Enter Password"
+                                required>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-register w-100">
+                            Register
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

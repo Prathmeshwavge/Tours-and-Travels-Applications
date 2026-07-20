@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+My Bookings | Shree Lobhaji Tours & Travels
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/mybookings.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container mybookings-section">
+
+    <div class="text-center empty-state">
+
+        <i class="bi bi-journal-x empty-icon"></i>
+
+        <h2>My Bookings</h2>
+
+        <p class="text-muted">
+            You don't have any bookings yet. Once vehicle booking goes live, all your trips will appear here.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-explore">Explore Vehicles</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

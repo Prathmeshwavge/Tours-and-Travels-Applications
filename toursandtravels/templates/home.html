@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Shree Lobhaji Tours & Travels{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<section class="hero-slider">
+
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500">
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="{% static 'images/slide1.png' %}" class="d-block w-100 banner-img" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/slide2.png' %}" class="d-block w-100 banner-img" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+                <img src="{% static 'images/slide3.png' %}" class="d-block w-100 banner-img" alt="Slide 3">
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="section packages-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag"><h3>Explore Maharashtra</h3></span>
+            <h2>Popular Tour Packages</h2>
+            <p>Handpicked destinations for an unforgettable journey</p>
+        </div>
+
+        {% if tour_packages %}
+
+        <div class="packages-grid">
+
+            {% for pkg in tour_packages %}
+
+            <div class="package-card">
+
+                <div class="package-img-wrap">
+
+                    {% if pkg.image %}
+                    <img src="{{ pkg.image.url }}" alt="{{ pkg.name }}">
+                    {% else %}
+                    <div class="no-image"><i class="bi bi-image"></i></div>
+                    {% endif %}
+
+                    <span class="package-price">₹{{ pkg.starting_price }} <small>onwards</small></span>
+
+                </div>
+
+                <div class="package-body">
+
+                    <h3>{{ pkg.name }}</h3>
+                    <p class="package-location"><i class="bi bi-geo-alt-fill"></i> {{ pkg.location }}</p>
+                    <p class="package-desc">{{ pkg.description }}</p>
+
+                    <div class="package-meta">
+                        <span><i class="bi bi-clock-history"></i> {{ pkg.duration }}</span>
+                    </div>
+
+                    <a href="{% url 'contact' %}" class="btn btn-book-now w-100">Book Now</a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-block text-center">
+            <i class="bi bi-map"></i>
+            <p>Tour packages will appear here once added from the admin panel.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+
+<section class="promo-banner">
+
+    <div class="container">
+
+        <div class="promo-content text-center">
+
+            <h2>Travel With Confidence, Travel With Us</h2>
+            <p>Shree Lobhaji Tours & Travels brings you a safe, comfortable and affordable travel experience — every single time.</p>
+
+            <div class="promo-features">
+
+                <div class="promo-feature">
+                    <i class="bi bi-person-badge"></i>
+                    <span>Professional Drivers</span>
+                </div>
+
+                <div class="promo-feature">
+                    <i class="bi bi-car-front"></i>
+                    <span>Comfortable Vehicles</span>
+                </div>
+
+                <div class="promo-feature">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Safe Journey</span>
+                </div>
+
+                <div class="promo-feature">
+                    <i class="bi bi-tag"></i>
+                    <span>Affordable Pricing</span>
+                </div>
+
+            
+
+                <div class="promo-feature">
+                    <i class="bi bi-people"></i>
+                    <span>Family-Friendly Travel</span>
+                </div>
+
+            </div>
+
+            <a href="{% url 'contact' %}" class="btn btn-promo-cta">Plan Your Trip Today</a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="section why-us-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag"><h1>Our Promise</h1></span>
+            <h2>Why Choose Us</h2>
+        </div>
+
+        <div class="why-us-grid">
+
+            <div class="why-us-card">
+                <div class="why-us-icon"><i class="bi bi-award"></i></div>
+                <h4>Years of Experience</h4>
+                <p>Trusted by thousands of travellers across Maharashtra for reliable, well-planned journeys.</p>
+            </div>
+
+            <div class="why-us-card">
+                <div class="why-us-icon"><i class="bi bi-tools"></i></div>
+                <h4>Well-Maintained Vehicles</h4>
+                <p>Every vehicle is regularly serviced and inspected for a smooth, safe ride.</p>
+            </div>
+
+            <div class="why-us-card">
+                <div class="why-us-icon"><i class="bi bi-geo"></i></div>
+                <h4>Local Expertise</h4>
+                <p>Deep knowledge of Maharashtra's routes, destinations and hidden gems.</p>
+            </div>
+
+            <div class="why-us-card">
+                <div class="why-us-icon"><i class="bi bi-clock"></i></div>
+                <h4>On-Time Service</h4>
+                <p>Punctual pickups and drops, every single time, without fail.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="section fleet-section">
+
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span class="section-tag"><h3>Our Vehicles</h3></span>
+            <h2>Vehicles For Every Journey</h2>
+            <p>From city rides to family tours, we have the right vehicle for you</p>
+        </div>
+
+        {% if fleet_vehicles %}
+
+        <div class="fleet-grid">
+
+            {% for vehicle in fleet_vehicles %}
+
+            <div class="fleet-card">
+
+                <div class="fleet-img-wrap">
+
+                    {% if vehicle.image %}
+                    <img src="{{ vehicle.image.url }}" alt="{{ vehicle.vehicle_name }}">
+                    {% else %}
+                    <div class="no-image"><i class="bi bi-car-front-fill"></i></div>
+                    {% endif %}
+
+                </div>
+
+                <div class="fleet-body">
+                    <h4>{{ vehicle.vehicle_name }}</h4>
+                    <p class="fleet-type">{{ vehicle.vehicle_type }}</p>
+                    <div class="fleet-meta">
+                        <span><i class="bi bi-people-fill"></i> {{ vehicle.seat_capacity }} Seats</span>
+                        <span><i class="bi bi-snow"></i> {% if vehicle.is_ac %}AC{% else %}Non-AC{% endif %}</span>
+                    </div>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-block text-center">
+            <i class="bi bi-truck"></i>
+            <p>Our fleet listing will appear here once vehicles are added from the admin panel.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+
+{% endblock %}
